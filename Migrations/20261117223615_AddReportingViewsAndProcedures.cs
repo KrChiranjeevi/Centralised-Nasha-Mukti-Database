@@ -186,8 +186,8 @@ BEGIN
     LEFT JOIN (
         SELECT 
             ben.CentreId,
-            COUNT(CASE WHEN Status = 'Pending' THEN 1 END) AS PendingFollowUpCount,
-            COUNT(CASE WHEN Status = 'Pending' AND ScheduledDate < @CurrentDate THEN 1 END) AS OverdueFollowUpCount
+            COUNT(CASE WHEN flw.Status = 'Pending' THEN 1 END) AS PendingFollowUpCount,
+            COUNT(CASE WHEN flw.Status = 'Pending' AND flw.ScheduledDate < @CurrentDate THEN 1 END) AS OverdueFollowUpCount
         FROM FollowUps flw
         INNER JOIN Beneficiaries ben ON flw.BeneficiaryId = ben.BeneficiaryId
         WHERE (@StartDate IS NULL OR flw.ScheduledDate >= @StartDate)

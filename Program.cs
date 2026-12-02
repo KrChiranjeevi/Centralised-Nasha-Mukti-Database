@@ -25,7 +25,8 @@ if (!EF.IsDesignTime)
         {
             var builderConn = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString)
             {
-                ConnectTimeout = 2
+                InitialCatalog = "master",
+                ConnectTimeout = 5
             };
             using var testConn = new Microsoft.Data.SqlClient.SqlConnection(builderConn.ConnectionString);
             testConn.Open();
